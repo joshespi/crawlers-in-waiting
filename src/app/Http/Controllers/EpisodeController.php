@@ -15,8 +15,13 @@ class EpisodeController extends Controller
 
     public function show(Episode $episode)
     {
-        abort_unless($episode->published_at && $episode->published_at <= now(), 404);
+        // Drafts and scheduled episodes are only previewable by a logged-in admin.
+        abort_unless($episode->is_live || auth()->check(), 404);
 
-        return view('episodes.show', compact('episode'));
+        return view('episodes.show', [
+            'episode'  => $episode,
+            'previous' => $episode->previousEpisode(),
+            'next'     => $episode->nextEpisode(),
+        ]);
     }
 }
