@@ -6,10 +6,9 @@
     <div>
         <h1 class="text-2xl font-bold text-amber-400 tracking-wide mb-8">ABOUT THE SHOW</h1>
 
-        <div class="flex gap-8 items-start mb-10">
-            <img src="{{ asset('images/album.jpg') }}" alt="{{ config('podcast.title') }}"
-                class="rounded-lg object-cover ring-1 ring-stone-700 shrink-0 self-start"
-                style="width:200px;height:250px;min-width:250px;">
+        <div class="flex flex-col sm:flex-row gap-8 items-center sm:items-start mb-10">
+            <img src="{{ asset('images/album-400.jpg') }}" alt="{{ config('podcast.title') }}" width="400" height="400"
+                class="w-48 h-48 sm:w-60 sm:h-60 rounded-lg object-cover ring-1 ring-stone-700 shrink-0">
             <div class="space-y-4 text-stone-400 leading-relaxed">
                 <p>
                     The apocalypse came. The dungeon opened. We were not chosen.
@@ -36,7 +35,8 @@
                 <div class="flex flex-wrap gap-6">
                     @foreach ([['espi', 'Espi'], ['skys', 'Skys'], ['grish', 'Grish']] as [$slug, $name])
                         <div class="flex flex-col items-center gap-2">
-                            <img src="{{ asset('images/' . $slug . '.jpg') }}" alt="{{ $name }}"
+                            <img src="{{ asset('images/hosts/' . $slug . '.jpg') }}" alt="{{ $name }}"
+                                width="240" height="240" loading="lazy"
                                 class="w-20 h-20 rounded-full object-cover ring-1 ring-stone-700" />
                             <span class="text-sm text-stone-300 font-semibold">{{ $name }}</span>
                         </div>
@@ -45,19 +45,27 @@
             </div>
 
             <div class="border border-stone-800 rounded p-5 mt-4">
-                <div class="text-xs text-stone-600 font-bold tracking-widest mb-3">FIND US</div>
+                <div class="text-xs text-stone-600 font-bold tracking-widest mb-3">LISTEN</div>
+                @include('partials.listen-links')
+                <p class="text-stone-600 text-xs mt-3">
+                    Using another podcast app? Copy the
+                    <a href="{{ route('rss') }}" class="text-amber-500 hover:text-amber-300 transition-colors">RSS feed</a>
+                    link into it.
+                </p>
+            </div>
+
+            @php($socials = array_filter(['Facebook' => config('social.facebook'), 'Twitter' => config('social.twitter'), 'Instagram' => config('social.instagram')]))
+            @if($socials)
+            <div class="border border-stone-800 rounded p-5">
+                <div class="text-xs text-stone-600 font-bold tracking-widest mb-3">FOLLOW US</div>
                 <ul class="space-y-2 text-sm">
-                    <li>
-                        <a href="{{ route('rss') }}" class="text-amber-500 hover:text-amber-300 transition-colors">RSS
-                            Feed</a>
-                        <span class="text-stone-600 ml-2">— add to any podcast app</span>
-                    </li>
-                    @foreach (array_filter(['Facebook' => config('social.facebook'), 'Twitter' => config('social.twitter'), 'Instagram' => config('social.instagram')]) as $label => $url)
+                    @foreach ($socials as $label => $url)
                         <li><a href="{{ $url }}" target="_blank" rel="noopener"
                                 class="text-amber-500 hover:text-amber-300 transition-colors">{{ $label }}</a></li>
                     @endforeach
                 </ul>
             </div>
+            @endif
 
             <div class="border border-stone-800 rounded p-5">
                 <div class="text-xs text-stone-600 font-bold tracking-widest mb-3">DISCLAIMER</div>
