@@ -18,7 +18,7 @@
                 <tr>
                     <th class="text-left px-4 py-3">EP</th>
                     <th class="text-left px-4 py-3">TITLE</th>
-                    <th class="text-left px-4 py-3">PUBLISHED</th>
+                    <th class="text-left px-4 py-3">STATUS</th>
                     <th class="text-left px-4 py-3">DURATION</th>
                     <th class="px-4 py-3"></th>
                 </tr>
@@ -33,12 +33,24 @@
                             {{ $episode->title }}
                         </a>
                     </td>
-                    <td class="px-4 py-3 text-stone-500">
-                        {{ $episode->published_at ? $episode->published_at->format('M j, Y') : '— draft —' }}
+                    <td class="px-4 py-3 whitespace-nowrap">
+                        @php
+                            $badge = match ($episode->status) {
+                                \App\Models\Episode::STATUS_LIVE      => 'bg-green-900/40 text-green-400 border-green-800/60',
+                                \App\Models\Episode::STATUS_SCHEDULED => 'bg-amber-900/30 text-amber-400 border-amber-800/60',
+                                default     => 'bg-stone-800 text-stone-400 border-stone-700',
+                            };
+                        @endphp
+                        <span class="inline-block border rounded px-2 py-0.5 text-xs font-bold tracking-wide {{ $badge }}">{{ strtoupper($episode->status) }}</span>
+                        @if($episode->published_at)
+                            <span class="text-stone-500 text-xs ml-2">{{ $episode->published_local->format('M j, Y g:i A') }}</span>
+                        @endif
                     </td>
                     <td class="px-4 py-3 text-stone-500">{{ $episode->duration_formatted }}</td>
                     <td class="px-4 py-3">
                         <div class="flex items-center gap-4 justify-end">
+                            <a href="{{ route('episodes.show', $episode) }}" target="_blank"
+                               class="text-stone-500 hover:text-amber-400 transition-colors text-xs">{{ $episode->is_live ? 'View' : 'Preview' }}</a>
                             <a href="{{ route('admin.episodes.edit', $episode) }}"
                                class="text-stone-500 hover:text-amber-400 transition-colors text-xs">Edit</a>
                             <form method="POST" action="{{ route('admin.episodes.destroy', $episode) }}"

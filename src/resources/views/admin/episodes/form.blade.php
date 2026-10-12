@@ -78,9 +78,12 @@
         <div>
             <label class="block text-xs text-stone-500 mb-1 tracking-widest">PUBLISH DATE</label>
             <input type="datetime-local" name="published_at"
-                value="{{ old('published_at', $episode->published_at ? $episode->published_at->format('Y-m-d\TH:i') : '') }}"
-                class="w-full bg-stone-900 border border-stone-700 rounded px-3 py-2 text-stone-200 text-sm focus:border-amber-700 focus:outline-none">
-            <p class="text-stone-600 text-xs mt-1">Leave blank to keep as draft.</p>
+                value="{{ old('published_at', $episode->published_local?->format('Y-m-d\TH:i')) }}"
+                class="w-full bg-stone-900 border border-stone-700 rounded px-3 py-2 text-stone-200 text-sm focus:border-amber-700 focus:outline-none @error('published_at') border-red-700 @enderror">
+            @error('published_at') <p class="text-red-400 text-xs mt-1">{{ $message }}</p> @enderror
+            <p class="text-stone-600 text-xs mt-1">
+                Times are {{ config('podcast.timezone') }}. Blank = draft; a future date = scheduled.
+            </p>
         </div>
     </div>
 
